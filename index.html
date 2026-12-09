@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine EC2-Seite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 3rem auto; padding: 0 1rem; text-align: center; }
+    h1 { color: #232f3e; }
+    .version { color: #888; font-size: 0.9rem; }
+    button { margin-top: 1.5rem; padding: 0.8rem 1.6rem; font-size: 1.1rem; border: none; border-radius: 8px; background: #ff9900; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Hallo von meinem EC2-Server</h1>
+  <p id="text1">Diese Seite läuft auf Amazon Linux mit nginx.</p>
+  <p id="text2">Sie wird automatisch aus GitHub deployt.</p>
+  <p class="version">Version 1</p>
+
+  <button id="knopf">Klick mich</button>
+  <p id="zaehler">Noch kein Klick.</p>
+
+  <script>
+    let klicks = 0;
+    document.getElementById("knopf").addEventListener("click", () => {
+      klicks++;
+      document.getElementById("zaehler").textContent = `Du hast ${klicks}-mal geklickt.`;
+    });
+  </script>
+</body>
+</html>
